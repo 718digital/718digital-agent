@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: 718digital-api
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: node app.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: DOLA_API_KEY
+        sync: false
+      - key: DOLA_API_URL
+        value: https://ark.ap-southeast.bytepluses.com/api/v3
+      - key: DOLA_MODEL
+        value: bytedance/dola-seed-2-0-lite
